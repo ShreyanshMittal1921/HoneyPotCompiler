@@ -1,0 +1,20 @@
+=== LEXER TOKENS ===
+Format: Token(TYPE, VALUE) at line#
+
+Token(IDENTIFIER, 'import') @line 1
+Token(IDENTIFIER, 'os') @line 1
+Token(SYMBOL, ';') @line 1
+Token(NEWLINE, '\n') @line 1
+Token(IDENTIFIER, 'def') @line 2
+Token(IDENTIFIER, 'my') @line 2
+Token(IDENTIFIER, 'fun') @line 2
+Token(SYMBOL, '(') @line 2
+Token(SYMBOL, ')') @line 2
+Token(NEWLINE, '\n') @line 2
+Token(IDENTIFIER, 'print') @line 3
+Token(SYMBOL, '(') @line 3
+Token(STRING, '"while"') @line 3
+Token(SYMBOL, ')') @line 3
+Token(SYMBOL, ';') @line 3
+Token(NEWLINE, '\n') @line 3
+Token(NEWLINE, '\n') @line 4

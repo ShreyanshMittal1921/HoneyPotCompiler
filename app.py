@@ -2,6 +2,7 @@ from flask import Flask, render_template, request, jsonify, session, redirect, u
 import os
 import json
 from compiler import compile_code
+from lexer import CompilerSyntaxError
 
 app = Flask(__name__)
 
@@ -50,6 +51,12 @@ def threat_map():
         return redirect(url_for('login'))
     return render_template('threat-map.html')
 
+@app.route('/pipeline')
+def pipeline_view():
+    if not logged_in():
+        return redirect(url_for('login'))
+    return render_template('pipeline.html')
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     # Already logged in → skip to dashboard
@@ -85,8 +92,21 @@ def compile_file():
     file = request.files['file']
     path = os.path.join(UPLOAD_FOLDER, file.filename)
     file.save(path)
-    compile_code(path)
-    return jsonify({"status": "success"})
+    
+    try:
+        trace_data = compile_code(path)
+    except CompilerSyntaxError as e:
+        return jsonify({
+            "status": "error",
+            "message": f"{e.message} at line {e.line}"
+        }), 400
+    except Exception as e:
+        return jsonify({
+            "status": "error",
+            "message": str(e)
+        }), 500
+        
+    return jsonify({"status": "success", "trace": trace_data})
 
 @app.route('/logs')
 def get_logs():
