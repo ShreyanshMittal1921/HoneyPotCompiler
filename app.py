@@ -51,6 +51,12 @@ def threat_map():
         return redirect(url_for('login'))
     return render_template('threat-map.html')
 
+@app.route('/pipeline')
+def pipeline_view():
+    if not logged_in():
+        return redirect(url_for('login'))
+    return render_template('pipeline.html')
+
 @app.route('/login', methods=['GET', 'POST'])
 def login():
     # Already logged in → skip to dashboard
@@ -88,7 +94,7 @@ def compile_file():
     file.save(path)
     
     try:
-        compile_code(path)
+        trace_data = compile_code(path)
     except CompilerSyntaxError as e:
         return jsonify({
             "status": "error",
@@ -100,7 +106,7 @@ def compile_file():
             "message": str(e)
         }), 500
         
-    return jsonify({"status": "success"})
+    return jsonify({"status": "success", "trace": trace_data})
 
 @app.route('/logs')
 def get_logs():

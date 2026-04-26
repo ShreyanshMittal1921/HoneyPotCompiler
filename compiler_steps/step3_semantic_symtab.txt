@@ -1,0 +1,4 @@
+=== SYMBOL TABLE ===
+
+Detected Function Signatures in Scope:
+ - my()

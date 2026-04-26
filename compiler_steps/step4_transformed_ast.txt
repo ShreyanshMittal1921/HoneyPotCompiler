@@ -1,0 +1,10 @@
+=== TRANSFORMED ABSTRACT SYNTAX TREE ===
+
+Notice the injected logic inside the function block below:
+Module:
+  Statement: 'import os;'
+  FunctionDef (name='my'):
+    Statement: 'def my fun()'
+    Block:
+      Statement: 'print("while");'
+      Statement: ''

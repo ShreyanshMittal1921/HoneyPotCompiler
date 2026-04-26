@@ -1,0 +1,9 @@
+=== ABSTRACT SYNTAX TREE (GRAMMAR) ===
+
+Module:
+  Statement: 'import os;'
+  FunctionDef (name='my'):
+    Statement: 'def my fun()'
+    Block:
+      Statement: 'print("while");'
+      Statement: ''
